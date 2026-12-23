@@ -1,0 +1,14 @@
+{
+  "name": "Anime Leudy Crack Studio",
+  "short_name": "Leudy Studio",
+  "description": "Estudio profesional de animación 2D que funciona sin conexión.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101014",
+  "theme_color": "#101014",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
