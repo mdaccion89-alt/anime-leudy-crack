@@ -1,0 +1,38 @@
+name: Compilar Anime Leudy Crack PC
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar y Construir EXE
+        run: |
+          npm install
+          npm install --save-dev electron electron-builder
+          mkdir electron
+          @'
+          const { app, BrowserWindow } = require('electron');
+          const path = require('path');
+          app.whenReady().then(() => {
+            const win = new BrowserWindow({ width: 1280, height: 800, title: 'Anime Leudy Crack', autoHideMenuBar: true });
+            win.loadFile(path.join(__dirname, '../dist/index.html'));
+          });
+          '@ | Out-File -Encoding utf8 electron/main.cjs
+          node -e "
+            const fs = require('fs');
+            const pkg = JSON.parse(fs.readFileSync('package.json'));
+            pkg.main = 'electron/main.cjs';
+            pkg.build = { appId: 'com.leudycrack.anime', productName: 'Anime Leudy Crack', files: ['dist/**/*', 'electron/**/*', 'package.json'], win: { target: 'nsis' } };
+            fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2));
+          "
+          npm run build -- --base=./
+          npx electron-builder --win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Anime-Leudy-Crack-Windows-EXE
+          path: dist/*.exe
